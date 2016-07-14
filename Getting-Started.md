@@ -1,5 +1,6 @@
 Implementing a Maven plugin based on this library is really easy. In the following there are some basic steps to go:
 
+
 1. Add this library as a project dependency
 -------------------------------------------
 Add the following to the dependencies of your plugin POM:
@@ -11,6 +12,7 @@ Add the following to the dependencies of your plugin POM:
 </dependency>
 ```
 
+
 2. Implement a Mojo class
 -------------------------
 You need to implement a class representing your Mojo. This class must extend the abstract base Mojo provided by this library. It is important that your Mojo class **does not override the method _void execute()_** declared by Maven's Mojo interface! Wonder how you shall implement your processing logic then? No worries, this will be handled soon!
@@ -20,6 +22,7 @@ public class TestMojo extends AbstractCDIMojo {
   ...
 }
 ```
+
 
 3. Let Maven inject parameters and components into your Mojo and provide them to your processing steps
 ------------------------------------------------------------------------------------------------------
@@ -59,3 +62,23 @@ Within your Mojo classes (classes extending AbstractCDIMojo) you cannot use the 
 2. @Produces => Replaced by @com.itemis.maven.plugins.cdi.annotations.MojoProduces
 
 This replacement is necessary due to Maven's own CDI injection approach which is much less powerful and requires more manual setup by the implementor.
+
+
+4. Implement your business logic
+--------------------------------
+By using the DI approach it is far more easy to split up your implementation into logically divided parts that make sense (separation of concerns). One key to this design is that it is now more easy to bring the Mojo parameters and other data to the points where they are needed, inject them easily rather than passing them through all your classes.
+
+The business logic of your plugin will be implemented in processing steps. Such steps must be annotated with @ProcessingStep and are required to implement the interface CDIMojoProcessingStep.
+```java
+@ProcessingStep(id = "prepareTests", description = "Prepares the tests for execution.", requiresOnline = false)
+public class StoreScmRevision implements CDIMojoProcessingStep {
+  @Inject
+  private Logger log;
+  
+  @Override
+  public void execute(ExecutionContext context) throws MojoExecutionException, MojoFailureException {
+    ...
+  }
+}
+```
+**TODO: explain steps and workflow orchestration afterwards -> link to subpages with details**
