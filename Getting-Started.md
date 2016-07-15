@@ -15,7 +15,7 @@ Add the following to the dependencies of your plugin POM:
 
 2. Implement a Mojo class
 -------------------------
-You need to implement a class representing your Mojo. This class must extend the abstract base Mojo provided by this library. It is important that your Mojo class **does not override the method _void execute()_** declared by Maven's Mojo interface! Wonder how you shall implement your processing logic then? No worries, this will be handled soon!
+You need to implement a class representing your Mojo. This class must extend the abstract base Mojo provided by this library. It is important that your Mojo class **does not override the method `void execute()`** declared by Maven's Mojo interface! Wonder how you shall implement your processing logic then? No worries, this will be handled soon!
 ```java
 @Mojo(name = "test")
 public class TestMojo extends AbstractCDIMojo {
@@ -56,10 +56,10 @@ public class TestMojo extends AbstractCDIMojo {
 You can use producer fields as well as producer methods to provide parameters and other data to your business logic implementations.
 
 ### Note that there are some restrictions
-Within your Mojo classes (classes extending AbstractCDIMojo) you cannot use the following annotations:
+Within your Mojo classes (classes extending `AbstractCDIMojo`) you cannot use the following annotations:
 
-1. @Inject => Replaced by @com.itemis.maven.plugins.cdi.annotations.MojoInject
-2. @Produces => Replaced by @com.itemis.maven.plugins.cdi.annotations.MojoProduces
+1. `@Inject` => Replaced by `@com.itemis.maven.plugins.cdi.annotations.MojoInject`
+2. `@Produces` => Replaced by `@com.itemis.maven.plugins.cdi.annotations.MojoProduces`
 
 This replacement is necessary due to Maven's own CDI injection approach which is much less powerful and requires more manual setup by the implementor.
 
@@ -68,7 +68,7 @@ This replacement is necessary due to Maven's own CDI injection approach which is
 --------------------------------
 By using the DI approach it is far more easy to split up your implementation into logically divided parts that make sense (separation of concerns). One key to this design is that it is now more easy to bring the Mojo parameters and other data to the points where they are needed, just inject them rather than passing them through all your classes.
 
-The business logic of a plugin will be implemented in processing steps. Such steps must be annotated with @ProcessingStep and are required to implement the interface CDIMojoProcessingStep.
+The business logic of a plugin will be implemented in processing steps. Such steps must be annotated with `@ProcessingStep` and are required to implement the interface `CDIMojoProcessingStep`.
 ```java
 @ProcessingStep(id = "prepareTests", description = "Prepares the tests for execution.", requiresOnline = false)
 public class StoreScmRevision implements CDIMojoProcessingStep {
@@ -82,4 +82,13 @@ public class StoreScmRevision implements CDIMojoProcessingStep {
 }
 ```
 
-**TODO: explain steps and workflow orchestration afterwards -> link to subpages with details**
+
+5. Workflow orchestration
+-------------------------
+The final step to get the plugin functional is to define a default workflow which orchestrates the processing steps as required. This workflow is a simple text document named as the Mojo. It is required to be packaged under `META-INF/workflows`. For our example Mojo the workflow file would be `META-INF/workflows/test` and could look like the following:
+```
+pre-test
+test
+post-test
+```
+The workflow format is pretty simple and is in principle not much more than listing the ids of the processing steps in their correct order, each on a separate line. More about workflows here: [The workflow format](https://github.com/shillner/maven-cdi-plugin-utils/wiki/The-Workflow-Format)
