@@ -1,1 +1,1 @@
-TODO: explain processing steps!
+Processing steps are the units of work to be done in your plugin. Instead of implementing the business logic in the main Mojo class it is spread over several units by design which makes it more easy to build reusable, extensible and better testable components which can later be orchestratet independently.
