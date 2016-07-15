@@ -66,9 +66,9 @@ This replacement is necessary due to Maven's own CDI injection approach which is
 
 4. Implement your business logic
 --------------------------------
-By using the DI approach it is far more easy to split up your implementation into logically divided parts that make sense (separation of concerns). One key to this design is that it is now more easy to bring the Mojo parameters and other data to the points where they are needed, inject them easily rather than passing them through all your classes.
+By using the DI approach it is far more easy to split up your implementation into logically divided parts that make sense (separation of concerns). One key to this design is that it is now more easy to bring the Mojo parameters and other data to the points where they are needed, just inject them rather than passing them through all your classes.
 
-The business logic of your plugin will be implemented in processing steps. Such steps must be annotated with @ProcessingStep and are required to implement the interface CDIMojoProcessingStep.
+The business logic of a plugin will be implemented in processing steps. Such steps must be annotated with @ProcessingStep and are required to implement the interface CDIMojoProcessingStep.
 ```java
 @ProcessingStep(id = "prepareTests", description = "Prepares the tests for execution.", requiresOnline = false)
 public class StoreScmRevision implements CDIMojoProcessingStep {
@@ -81,4 +81,5 @@ public class StoreScmRevision implements CDIMojoProcessingStep {
   }
 }
 ```
+
 **TODO: explain steps and workflow orchestration afterwards -> link to subpages with details**
