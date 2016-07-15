@@ -22,6 +22,7 @@ public class TestMojo extends AbstractCDIMojo {
   ...
 }
 ```
+More about Mojo implementation here: [CDI Enabled Mojos](https://github.com/shillner/maven-cdi-plugin-utils/wiki/CDI-Enabled-Mojos)
 
 
 3. Let Maven inject parameters and components into your Mojo and provide them to your processing steps
@@ -63,6 +64,8 @@ Within your Mojo classes (classes extending `AbstractCDIMojo`) you cannot use th
 
 This replacement is necessary due to Maven's own CDI injection approach which is much less powerful and requires more manual setup by the implementor.
 
+More information about the Mojo implementation is available here: More about Mojo implementation here: [CDI Enabled Mojos](https://github.com/shillner/maven-cdi-plugin-utils/wiki/CDI-Enabled-Mojos)
+
 
 4. Implement your business logic
 --------------------------------
@@ -81,14 +84,16 @@ public class StoreScmRevision implements CDIMojoProcessingStep {
   }
 }
 ```
+A detailed specification about processing steps and what can be done there is available here: [Processing Steps](https://github.com/shillner/maven-cdi-plugin-utils/wiki/Processing-Steps)
 
 
-5. Workflow orchestration
--------------------------
+5. Orchestrate your business workflow
+-------------------------------------
 The final step to get the plugin functional is to define a default workflow which orchestrates the processing steps as required. This workflow is a simple text document named as the Mojo. It is required to be packaged under `META-INF/workflows`. For our example Mojo the workflow file would be `META-INF/workflows/test` and could look like the following:
 ```
+# default workflow for our test example
 pre-test
 test
 post-test
 ```
-The workflow format is pretty simple and is in principle not much more than listing the ids of the processing steps in their correct order, each on a separate line. More about workflows here: [The workflow format](https://github.com/shillner/maven-cdi-plugin-utils/wiki/The-Workflow-Format)
+The workflow format is pretty simple and is in principle not much more than listing the ids of the processing steps in their correct order, each on a separate line. More about workflows here: [The Workflow Format](https://github.com/shillner/maven-cdi-plugin-utils/wiki/The-Workflow-Format)
