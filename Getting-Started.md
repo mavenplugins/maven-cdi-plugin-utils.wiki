@@ -8,7 +8,7 @@ Add the following to the dependencies of your plugin POM:
 <dependency>
   <groupId>com.itemis.maven.plugins</groupId>
   <artifactId>cdi-plugin-utils</artifactId>
-  <version>3.1.0</version>
+  <version>3.1.2</version>
 </dependency>
 ```
 
