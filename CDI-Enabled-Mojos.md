@@ -13,6 +13,7 @@ Produce data to be injected anywhere
 Since your Mojo is only a data collector and distributor, you will have to provide data appropriately. In the context of CDI-based dependency injection this is done by producer fields or methods using the annotation `@javax.enterprise.inject.Produces`.
 
 Unfortunately Maven also implements an own dependency injection based on CDI which ist far less powerful and requires more manual setup. But this is the reason why it is not possible to use the standard CDI annotations in the Mojo class, but only there. If you would, the Maven mechanism for DI would be triggered instead which will likely result in massive problems such as unresolvable injection points. To face this issue this library provides special replacements for the relevant CDI annotations:
+
 1. Use `@com.itemis.maven.plugins.cdi.annotations.MojoInject` instead of `@javax.enterprise.inject.Inject` to inject beans into your Mojo class, f.i. as parameters of producer methods.
 2. Use `@com.itemis.maven.plugins.cdi.annotations.MojoProduces` instead of `@javax.enterprise.inject.Produces` to mark a field as a CDI producer field or a method as a CDI producer method.
 
