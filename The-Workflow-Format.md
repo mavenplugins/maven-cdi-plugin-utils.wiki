@@ -1,3 +1,139 @@
-TODO: specify the workflow format!
+The business logic of a plugin depending on the AbstractCDIMojo is implemented in several [processing steps](https://github.com/shillner/maven-cdi-plugin-utils/wiki/Processing-Steps). Each step should only implement a small amount of work that is logically independent from other features. Now, implementing the processing logic as loosely coupled units can surely give a boost to maintainability, testability or reusability but doesn't make up a fully functional Mojo yet. And this is the point where workflow orchestration comes to play.
 
+
+What Are Workflows
+------------------
+Workflows are ther to orchestrate the execution of your processing steps. This means that a workflow determines a fixed order in which a number of processing steps are executed. These can be steps contained in your plugin or steps contained in JARs that have been added as plugin-dependencies.
+
+Processing steps can be executed sequentially or in parallel. One workflow can execute one and the same step multiple times and one step can be used in multiple workflows. Each Mojo of a plugin must provide a default workflow for its execution.
+
+
+Default Workflows And Workflow Overriding
+-----------------------------------------
+Default workflows are required for each goal of your plugin. Without such a default workflow the goal would provide no funtionality. If no default workflow is present the build will fail.
+
+These are the requirements for the default workflows:
+* The workflow file must be named as the name of the goal it is intended for
+* The storage location for default workflows is the folder `plugin.jar/META-INF/workflows`
+
+If your plugin is f.i. named `test-maven-plugin` and your goal is named `unit-test` then the default workflow must be specified in `test-maven-plugin.jar/META-INF/workflows/unit-test`.
+
+The user is also free to override this default workflow at runtime in order to skipt processing steps or extend the workflow with further functionality. An alternative workflow can either be configured in the POM configuration or using a system property: `-Dworkflow=PATH_TO_WORKFLOW_FILE` These configuration options are implicit for all plugins.
+
+```xml
+<plugin>
+  <groupId>...</groupId>
+  <artifactId>...</artifactId>
+  <version>...</version>
+  <executions>
+      <execution>
+        ...
+        <configuration>
+          <workflow>PATH_TO_WORKFLOW_FILE</workflow>
+        </configuration>
+      </execution>
+  </executions>
+</plugin>
+```
+
+
+Workflow Format
+---------------
+* comments
+* sequential steps
+* paralles steps
+* step qualifiers
+
+
+Workflow Processing
+-------------------
 - online mode (aborts if offline and at least one step requires online execution)
+
+
+Workflow Information
+--------------------
+When overriding the default workflow the user needs some information about what is included in the default workflow and what is available for custom workflow orchestration. For this reason there are two system properties to get exactly this information. Both features can be invoked by calling the respective plugin goal with the property appended.
+
+### Printing the default workflow
+Assuming your plugin has the prefix `test` and the goal of interest is named `unit-test` then you should call `mvn test:unit-test -DprintWorkflow`. This will result in an output similar to this one:
+
+```
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO]
+[INFO] test-1
+[INFO] module-1
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] Building test-1 26-SNAPSHOT
+[INFO] ------------------------------------------------------------------------
+[INFO]
+[INFO] --- test-maven-plugin:1.0.0:unit-test (default-cli) @ test-1 ---
+[INFO] 15:23:44,800  Default workflow for 'test:unit-test':
+[INFO] 15:23:44,802  Constructing workflow for processing
+[INFO] 15:23:44,802  Goal 'test:unit-test' will use default workflow packaged with the plugin.
+================================= unit-test ===================================
+# default workflow for our test example
+pre-test
+test
+post-test
+================================= unit-test ===================================
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO]
+[INFO] test-1 ............................................. SUCCESS [  0.711 s]
+[INFO] module-1 ........................................... SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 1.194 s
+[INFO] Finished at: 2016-07-21T15:23:44+02:00
+[INFO] Final Memory: 12M/245M
+[INFO] ------------------------------------------------------------------------
+```
+
+For printing all available processing steps that can be orchestrated to a workflow you should use `mvn test:unit-test -DprintSteps`. The output will print a table of all processing steps that have been found on classpath which includes also the steps that have been added as plugin-dependencies. The produced output will look like the following:
+
+```
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] test-1
+[INFO] module-1
+[INFO]                                                                         
+[INFO] ------------------------------------------------------------------------
+[INFO] Building test-1 26-SNAPSHOT
+[INFO] ------------------------------------------------------------------------
+[INFO] 
+[INFO] --- test-maven-plugin:1.0.0:unit-test (default-cli) @ test-1 ---
+[INFO] WELD-000900: 2.3.3 (Final)
+[INFO] WELD-000101: Transactional services not available. Injection of @Inject UserTransaction not available. Transactional observers will be invoked synchronously.
+[INFO] WELD-ENV-002003: Weld SE container STATIC_INSTANCE initialized
+[INFO] 15:39:02,881  The following processing steps are available on classpath and can be configured as part of a custom workflow.
+┌────────────────────┬──────────────────────────────────────────────────┬──────────┐
+│         ID         │                   DESCRIPTION                    │ REQUIRES │
+│                    │                                                  │  ONLINE  │
+╞════════════════════╪══════════════════════════════════════════════════╪══════════╡
+│ post-test          │ Evaluates the results of the test execution.     │  false   │
+├────────────────────┼──────────────────────────────────────────────────┼──────────┤
+│ pre-test           │ Prepares test for execution.                     │  false   │
+├────────────────────┼──────────────────────────────────────────────────┼──────────┤
+│ test               │ Executes unit tests.                             │  false   │
+└────────────────────┴──────────────────────────────────────────────────┴──────────┘
+
+[INFO] WELD-ENV-002001: Weld SE container STATIC_INSTANCE shut down
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] test-1 ............................................. SUCCESS [  1.752 s]
+[INFO] module-1 ........................................... SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 2.205 s
+[INFO] Finished at: 2016-07-21T15:39:02+02:00
+[INFO] Final Memory: 18M/256M
+[INFO] ------------------------------------------------------------------------
+```
