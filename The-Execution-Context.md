@@ -131,7 +131,7 @@ COMMAND: rm version.txt
 ```
 
 ### Variable Expansion
-There are also some variables that can be used for hook data declaration. These variables are expanded just before the step is executed within the workflow. Variables are referenced by the following expression: `@{key}`.
+There are also some variables that can be used for hook data declaration. These variables are expanded just before the step is executed within the workflow. Variables are referenced by the following expression: `@{key}`.  
 Currently there are the following variables that are known and that can be expanded:
 
 | Variable Key       | Example                 | Expansion Value                                          |
