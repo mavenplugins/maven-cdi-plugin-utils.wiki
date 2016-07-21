@@ -23,3 +23,119 @@ When it is necessary to embed a hook into the workflow multiple times the hooks 
 
 The Context Data Explained
 --------------------------
+An `ExecutionContext` object can contain mapped and unmapped execution and rollback data for the hook. Depending on the hook's requirements it can work with both or only one of the data types. The difference between mapped and unmapped data is only that mapped data consist of key-value pairs and unmapped data simply consists of a number of values.
+
+### Configuration Data Format
+Passing hook configuration data to the context is possible using system properties for execution an rollback execution. The individual data values are separated by commas `,` and can be map entries or list entries for unmapped data. Mapped data entries are keys and values separated by `=>`.
+
+For the following example let's assume we have two hooks with the following ids `http` and `exec`.  
+The HTTP hook requires some mapped configuration data with the following data keys: `url` and `method`.  
+The Exec hook takes unmapped data entries representing the commands to be executed and optionally consumes mapped data determining environment variables to be set for the execution environment.  
+Both hooks are reversible and watch the rollback data of the context. In case of appropriate data bein present, the hooks call their rollback logic.
+
+So here is how to pass the data using system properties when calling maven:
+```
+mvn ... -Dhttp="url=>http://example.com/doSomething,method=>POST" -Dexec="echo @{project.version} > version.txt,JAVA_HOME=>/opt/Java/default" -Dexec-rollback="rm version.txt"
+```
+
+The call did not pass any rollback data to the HTTP hook instance but does so for the Exec hook. Here are the sample implementations of the hooks and how to retrieve data from the context.
+
+```java
+@ProcessingStep(id = "http", description = "Executes HTTP requests", requiresOnline = true)
+public class HttpHook implements CDIMojoProcessingStep {
+  @Override
+  public void execute(ExecutionContext context) throws MojoExecutionException, MojoFailureException {
+    if (!context.hasMappedData()) {
+      return;
+    }
+    
+    String url = context.getMappedDate("url");
+    HTTPMethod method = HTTPMethod.valueOf(context.getMappedDate("method");
+
+    System.out.println("HTTP-Hook (execute)");
+    System.out.println("URL: " + url);
+    System.out.println("METHOD: " + method);
+  }
+
+  @RollbackOnError
+  public void rollback(ExecutionContext context) {
+    if (!context.hasMappedRollbackData()) {
+      return;
+    }
+    
+    String url = context.getMappedDate("url");
+    HTTPMethod method = HTTPMethod.valueOf(context.getMappedDate("method");
+
+    System.out.println("HTTP-Hook (rollback)");
+    System.out.println("URL: " + url);
+    System.out.println("METHOD: " + method);
+  }
+}
+```
+```java
+@ProcessingStep(id = "exec", description = "Executes shell commands", requiresOnline = false)
+public class ExecHook implements CDIMojoProcessingStep {
+  @Override
+  public void execute(ExecutionContext context) throws MojoExecutionException, MojoFailureException {
+    if (!context.hasUnmappedData()) {
+      return;
+    }
+    
+    System.out.println("Exec-Hook (execute)");
+    for (String date : context.getUnmappedData()) {
+      System.out.println("COMMAND: " + date);
+    }
+    
+    if (context.hasMappedData()) {
+      for(String envKey : context.getMappedDataKeys()) {
+        System.out.println("ENV-ENTRY: " + envKey + '=' + context.getMappedDate(envKey));
+      }
+    }
+  }
+
+  @RollbackOnError
+  public void rollback(ExecutionContext context) {
+    if (!context.hasUnmappedRollbackData()) {
+      return;
+    }
+    
+    System.out.println("Exec-Hook (rollback)");
+    for (String date : context.getUnmappedData()) {
+      System.out.println("COMMAND: " + date);
+    }
+    
+    if (context.hasMappedRollbackData()) {
+      for(String envKey : context.getMappedDataKeys()) {
+        System.out.println("ENV-ENTRY: " + envKey + '=' + context.getMappedDate(envKey));
+      }
+    }
+  }
+}
+```
+
+This is the execution output produced by the hooks:
+```
+HTTP-Hook (execute)
+URL: http://example.com/doSomething
+METHOD: POST
+
+Exec-Hook (execute)
+COMMAND: echo 1.0.0-SNAPSHOT > version.txt
+ENV-ENTRY: JAVA_HOME=/opt/Java/default
+```
+
+This is the rollback execution output produced by the hooks:
+```
+Exec-Hook (rollback)
+COMMAND: rm version.txt
+```
+
+### Variable Expansion
+There are also some variables that can be used for hook data declaration. These variables are expanded just before the step is executed within the workflow. Variables are referenced by the following expression: `@{key}`.
+Currently there are the following variables that are known and that can be expanded:
+
+| Variable Key       | Example                 | Expansion Value                                          |
+| ------------------ |:-----------------------:| -------------------------------------------------------- |
+| project.groupId    | `@{project.groupId}`    | The group id of the currently processed Maven project    |
+| project.artifactId | `@{project.artifactId}` | The artifact id of the currently processed Maven project |
+| project.version    | `@{project.version}`    | The version of the currently processed Maven project     |
