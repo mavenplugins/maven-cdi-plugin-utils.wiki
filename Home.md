@@ -21,6 +21,9 @@ General Mojo Parameters
 
 available for all Mojos!
 
+* printWorkflow
+* printSteps
+
 Where Next?
 ===========
 **TODO: link to subpages!**
