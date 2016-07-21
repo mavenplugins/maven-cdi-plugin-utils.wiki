@@ -103,3 +103,9 @@ public void revert3(MojoFailureException cause, ExecutionContext context) throws
 * The exception causes declared in the rollback annotation match the caught exception
   * Either there is no cause specified
   * Or the caught exception is assignable to at least one of the declared throwables
+
+The Execution Context
+---------------------
+The `ExecutionContext` is available during regular step processing as well as during a rollback of the step. This context carries additional configuration data intended for special processing step implementations and should not be used for processing steps that are an inherent part of a plugin and are not intended to be used with other plugins.
+
+Please read [The Execution Context](https://github.com/shillner/maven-cdi-plugin-utils/wiki/The-Execution-Context) for detailed information about the context.
