@@ -39,15 +39,40 @@ The user is also free to override this default workflow at runtime in order to s
 
 Workflow Format
 ---------------
-* comments
-* sequential steps
-* paralles steps
-* step qualifiers
+Workflow files are simple text files that simply list all processing steps to be executed, each on a separate line. There are some more concepts:
+* If a line starts with a `#` then the line will be treated as a comment.
+* Steps listed on separate lines are executed in the respective order sequentially.
+* Embed steps in `parallel {}` to execute these steps in parallel rather than sequentially.
+* If steps shall be executed multiple times then those steps must be qualified in the workflow.
+  * embed the qualifier in `[]` and append it to the step id
 
+```
+# This is a comment
+# This example shows sequential ordering of step executions
+pre-test
+test
+post-test
+```
 
-Workflow Processing
--------------------
-- online mode (aborts if offline and at least one step requires online execution)
+```
+# This example shows sequential and parallel step ordering
+pre-test
+parallel {
+  checkExecutable
+  checkEnvironment
+}
+test
+post-test
+```
+
+```
+# This example shows multiple step executions using qualifiers
+pre-test
+checkEnvironment[1]
+test
+checkEnvironment[2]
+post-test
+```
 
 
 Workflow Information
