@@ -18,7 +18,7 @@ These are the requirements for the default workflows:
 
 If your plugin is f.i. named `test-maven-plugin` and your goal is named `unit-test` then the default workflow must be specified in `test-maven-plugin.jar/META-INF/workflows/unit-test`.
 
-The user is also free to override this default workflow at runtime in order to skipt processing steps or extend the workflow with further functionality. An alternative workflow can either be configured in the POM configuration or using a system property: `-Dworkflow=PATH_TO_WORKFLOW_FILE` These configuration options are implicit for all plugins.
+The user is also free to override this default workflow at runtime in order to skipt processing steps or extend the workflow with further functionality. An alternative workflow can either be configured in the POM configuration or using a system property: `-Dworkflow=<path_to_your_workflow>` These configuration options are implicit for all plugins.
 
 ```xml
 <plugin>
@@ -29,12 +29,20 @@ The user is also free to override this default workflow at runtime in order to s
       <execution>
         ...
         <configuration>
-          <workflow>PATH_TO_WORKFLOW_FILE</workflow>
+          <workflow>path_to_your_workflow</workflow>
         </configuration>
       </execution>
   </executions>
 </plugin>
 ```
+
+You can check if the goal uses the correct workflow (your customized one instead of the default one) by either observing the log output during the build run. If your workflow has been loaded correctly the following line will occur there:
+
+`[INFO] 15:17:14,525  Workflow of goal 'test:unit-test' will be overriden by file '<path_to_your_workflow>'.`
+
+Another option the verify that the goal takes your workflow is to print the currently used workflow only instead of running the processing logic:
+
+`mvn test:unit-test -Dworkflow=<path_to_your_workflow> -DprintWorkflow`
 
 
 Workflow Format
@@ -118,6 +126,9 @@ post-test
 [INFO] ------------------------------------------------------------------------
 ```
 
+
+Printing Available Processing Steps
+-----------------------------------
 For printing all available processing steps that can be orchestrated to a workflow you should use `mvn test:unit-test -DprintSteps`. The output will print a table of all processing steps that have been found on classpath which includes also the steps that have been added as plugin-dependencies. The produced output will look like the following:
 
 ```
