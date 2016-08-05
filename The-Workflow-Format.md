@@ -127,8 +127,7 @@ post-test
 ```
 
 
-Printing Available Processing Steps
------------------------------------
+### Printing Available Processing Steps
 For printing all available processing steps that can be orchestrated to a workflow you should use `mvn test:unit-test -DprintSteps`. The output will print a table of all processing steps that have been found on classpath which includes also the steps that have been added as plugin-dependencies. The produced output will look like the following:
 
 ```
