@@ -131,11 +131,6 @@ COMMAND: rm version.txt
 ```
 
 ### Variable Expansion
-There are also some variables that can be used for hook data declaration. These variables are expanded just before the step is executed within the workflow. Variables are referenced by the following expression: `@{key}`.  
-Currently there are the following variables that are known and expanded:
+It is also possible to use Maven variable references for hook data declaration. These variables are expanded just before the step is executed within the workflow. Variables are referenced by the following expression: `@{key}` instead of Maven's standard reference notation `${key}.
 
-| Variable Key       | Example                 | Expansion Value                                          |
-| ------------------ |:-----------------------:| -------------------------------------------------------- |
-| project.groupId    | `@{project.groupId}`    | The group id of the currently processed Maven project    |
-| project.artifactId | `@{project.artifactId}` | The artifact id of the currently processed Maven project |
-| project.version    | `@{project.version}`    | The version of the currently processed Maven project     |
+When referring to the project version use `@{project.version}` instead of `${project.version}`. You can also refer to the final name of the produced artifact using `@{project.build.finalName}` or even environment variables using `@{env.key}`.
