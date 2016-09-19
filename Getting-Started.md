@@ -13,7 +13,12 @@ Add the following to the dependencies of your plugin POM:
 ```
 
 
-2. Implement a Mojo class
+2. Add beans.xml
+----------------
+In order to activate CDI for your plugin you will have to add a beans.xml to the META-INF folder of your plugin JAR. Simply add the beans.xml to ```src/main/resources/META-INF``` and CDI will then automatically process your classpath.
+
+
+3. Implement a Mojo class
 -------------------------
 You need to implement a class representing your Mojo. This class must extend the abstract base Mojo provided by this library. It is important that your Mojo class **does not override the method `void execute()`** declared by Maven's Mojo interface! Wonder how you shall implement your processing logic then? No worries, this will be handled soon!
 ```java
@@ -25,7 +30,7 @@ public class TestMojo extends AbstractCDIMojo {
 More about Mojo implementation here: [CDI Enabled Mojos](https://github.com/shillner/maven-cdi-plugin-utils/wiki/CDI-Enabled-Mojos)
 
 
-3. Let Maven inject parameters and components into your Mojo and provide them to your processing steps
+4. Let Maven inject parameters and components into your Mojo and provide them to your processing steps
 ------------------------------------------------------------------------------------------------------
 Parameter injection is pretty equal to standard Maven Mojos. The difference here is that we use CDI producers and qualifiers to provide these parameters to our workflow steps that implemnt the processing logic.
 ```java
@@ -67,7 +72,7 @@ This replacement is necessary due to Maven's own CDI injection approach which is
 More information about the Mojo implementation is available here: More about Mojo implementation here: [CDI Enabled Mojos](https://github.com/shillner/maven-cdi-plugin-utils/wiki/CDI-Enabled-Mojos)
 
 
-4. Implement your business logic
+5. Implement your business logic
 --------------------------------
 By using the DI approach it is far more easy to split up your implementation into logically divided parts that make sense (separation of concerns). One key to this design is that it is now more easy to bring the Mojo parameters and other data to the points where they are needed, just inject them rather than passing them through all your classes.
 
@@ -87,7 +92,7 @@ public class StoreScmRevision implements CDIMojoProcessingStep {
 A detailed specification about processing steps and what can be done there is available here: [Processing Steps](https://github.com/shillner/maven-cdi-plugin-utils/wiki/Processing-Steps)
 
 
-5. Orchestrate your business workflow
+6. Orchestrate your business workflow
 -------------------------------------
 The final step to get the plugin functional is to define a default workflow which orchestrates the processing steps as required. This workflow is a simple text document named as the Mojo. It is required to be packaged under `META-INF/workflows`. For our example Mojo the workflow file would be `META-INF/workflows/test` and could look like the following:
 ```
