@@ -47,12 +47,16 @@ Another option the verify that the goal takes your workflow is to print the curr
 
 Workflow Format
 ---------------
-Workflow files are simple text files that simply list all processing steps to be executed, each on a separate line. There are some more concepts:
+Workflow files are text files that simply list all processing steps to be executed on separate lines. But there are also some more concepts:
 * If a line starts with a `#` then the line will be treated as a comment.
 * Steps listed on separate lines are executed in the respective order sequentially.
 * Embed steps in `parallel {}` to execute these steps in parallel rather than sequentially.
 * If steps shall be executed multiple times then those steps must be qualified in the workflow.
   * embed the qualifier in `[]` and append it to the step id
+* **Since 3.2.0** it is now possible to declare default execution data and default rollback data for processing hooks.
+  * This can be done directly in the workflow descriptor.
+  * Default data declarations can be overridden by setting the appropriate system properties when calling Maven.
+  * Open a block `{}` for a processing step and declare `data` and `rollbackData` on separate lines.
 
 ```
 # This is a comment
@@ -80,6 +84,38 @@ checkEnvironment[1]
 test
 checkEnvironment[2]
 post-test
+```
+
+```
+# This example shows the declaration of default execution data
+pre-test
+test
+exec {
+  data=echo test
+  rollbackData=echo rollback
+}
+post-test
+```
+
+```
+# This a more complex example for default execution data declaration
+# It declares a first step that executes some commands that have to be specified during the Maven invocation.
+# After that two REST calls are made in parallel in order to disable two Jenkins jobs before a second exec prints a message
+exec[1]
+parallel {
+  http[1] {
+    data = url=>http://localhost:8081/jenkins/a/disable, method=>POST
+    rollbackData=url=>http://localhost:8081/jenkins/a/enable, method=>POST
+  }
+  http[2] {
+    data = url=>http://localhost:8081/jenkins/b/disable, method=>POST
+    rollbackData=url=>http://localhost:8081/jenkins/b/enable, method=>POST
+  }
+}
+exec[2] {
+  data=echo "disabled jobs"
+  rollbackData=echo "anything went wrong!"
+}
 ```
 
 
