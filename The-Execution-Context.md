@@ -13,12 +13,14 @@ Since the Mojo, whose workflow shall be overridden by adding a hook, does not kn
 * `-Dexec=...`
 * `-Dexec-rollback=...`
 
-When it is necessary to embed a hook into the workflow multiple times the hooks can be qualified to distinguish the at runtime. More about this in the [workflow section](https://github.com/shillner/maven-cdi-plugin-utils/wiki/The-Workflow-Format). Now it is also necessary to provide the respective data for each hook instance. Assuming that there are two instances of the exec hook, qualified by simply renumbering them, the workflow would contain the following entries: `exec[1]` and `exec[2]`. Data can then be passed in using the following system properties:
+When it is necessary to embed a hook into the workflow multiple times the hooks can be qualified to distinguish them at runtime. More about this in the [workflow section](https://github.com/shillner/maven-cdi-plugin-utils/wiki/The-Workflow-Format). Now it is also necessary to provide the respective data for each hook instance. Assuming that there are two instances of the exec hook, qualified by simply renumbering them, the workflow would contain the following entries: `exec[1]` and `exec[2]`. Data can then be passed in using the following system properties:
 
 * `-Dexec[1]=...`
 * `-Dexec[1]-rollback=...`
 * `-Dexec[2]=...`
 * `-Dexec[2]-rollback=...`
+
+Note that from version 3.2.0 it is now also possible to declare default execution and rollback data for hooks in the workflow descriptor that is used to override the default workflow of the goal. More about default execution data can be found in the [workflow format section](https://github.com/shillner/maven-cdi-plugin-utils/wiki/The-Workflow-Format). In order to stay flexible it is of course also possible to override default execution data by the appropriate system properties as shown above.
 
 
 The Context Data Explained
