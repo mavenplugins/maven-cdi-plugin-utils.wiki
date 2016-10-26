@@ -57,6 +57,13 @@ Workflow files are text files that simply list all processing steps to be execut
   * This can be done directly in the workflow descriptor.
   * Default data declarations can be overridden by setting the appropriate system properties when calling Maven.
   * Open a block `{}` for a processing step and declare `data` and `rollbackData` on separate lines.
+* **Since 3.2.0** it is now also possible to declare a try-finally block surrounding the actual workflow.
+  * This concept divides the workflow into two parts, the regular workflow and the finally workflow.
+  * The finally workflow is guaranteed to be executed even if the regular workflow fails and is rolled back.
+  * Rollback is also supported for the finally workflow.
+  * Try block opening must be the first statement of the workflow descriptor (only comment lines may occur beforehand).
+  * The try block must be closed with a finally block opening.
+  * The finally block must also be closed and is required to be the last element, except comment lines.
 
 ```
 # This is a comment
@@ -115,6 +122,26 @@ parallel {
 exec[2] {
   data=echo "disabled jobs"
   rollbackData=echo "anything went wrong!"
+}
+```
+
+```
+# This is an example usage of the try-finally concept
+try {
+  step1[1]
+  parallel {
+    step2 {
+      data=...
+      rollbackData=...
+    }
+    step1[2]
+  }
+} finally {
+  step3
+  step1[3] {
+    data=...
+    rollbackData=...
+  }
 }
 ```
 
