@@ -29,7 +29,7 @@ The user is also free to override this default workflow at runtime in order to s
       <execution>
         ...
         <configuration>
-          <workflow>path_to_your_workflow</workflow>
+          <workflowDescriptor>path_to_your_workflow</workflowDescriptor>
         </configuration>
       </execution>
   </executions>
