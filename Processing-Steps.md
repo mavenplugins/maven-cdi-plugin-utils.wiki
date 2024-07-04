@@ -7,7 +7,7 @@ Basic Implementation
 --------------------
 Processing Steps basically implement the interface `com.itemis.maven.plugins.cdi.CDIMojoProcessingStep` and declare at least their id through the annotation `@com.itemis.maven.plugins.cdi.annotations.ProcessingStep`. At this point it is possible to inject Maven parameters produced by the Mojo or other stuff as fields. The main work in implemented by the `execute` method which will be triggered automatically when the step is scheduled for execution.
 
-The following example shows a simple processing step implementation that declares its id (test) as well as a short description. The step does not require Maven to be executed in online mode which is also stated as an annotation parameter. The boolean field `outputToConsole` is produced by the [sample Mojo](https://github.com/shillner/maven-cdi-plugin-utils/wiki/Getting-Started#3-let-maven-inject-parameters-and-components-into-your-mojo-and-provide-them-to-your-processing-steps) and will be injected here. CDI is able to inject not only beans but also primitives such as this boolean when using qualifiers to dispatch between different instances at runtime. In this case `@Named` is used as the qualifier annotation.
+The following example shows a simple processing step implementation that declares its id (test) as well as a short description. The step does not require Maven to be executed in online mode which is also stated as an annotation parameter. The boolean field `outputToConsole` is produced by the [sample Mojo](https://github.com/mavenplugins/maven-cdi-plugin-utils/wiki/Getting-Started#3-let-maven-inject-parameters-and-components-into-your-mojo-and-provide-them-to-your-processing-steps) and will be injected here. CDI is able to inject not only beans but also primitives such as this boolean when using qualifiers to dispatch between different instances at runtime. In this case `@Named` is used as the qualifier annotation.
 
 ```java
 @ProcessingStep(id = "test", description = "Executes unit test cases.", requiresOnline = false)
@@ -108,4 +108,4 @@ The Execution Context
 ---------------------
 The `ExecutionContext` is available during regular step processing as well as during a rollback of the step. This context carries additional configuration data intended for special processing step implementations and should not be used for processing steps that are an inherent part of a plugin and are not intended to be used with other plugins.
 
-Please read [The Execution Context](https://github.com/shillner/maven-cdi-plugin-utils/wiki/The-Execution-Context) for detailed information about the context.
+Please read [The Execution Context](https://github.com/mavenplugins/maven-cdi-plugin-utils/wiki/The-Execution-Context) for detailed information about the context.
