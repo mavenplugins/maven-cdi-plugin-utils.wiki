@@ -1,4 +1,4 @@
-The business logic of a plugin depending on the AbstractCDIMojo is implemented in several [processing steps](https://github.com/shillner/maven-cdi-plugin-utils/wiki/Processing-Steps). Each step should only implement a small amount of work that is logically independent from other features. Now, implementing the processing logic as loosely coupled units can surely give a boost to maintainability, testability or reusability but doesn't make up a fully functional Mojo yet. And this is the point where workflow orchestration comes to play.
+The business logic of a plugin depending on the AbstractCDIMojo is implemented in several [processing steps](https://github.com/mavenplugins/maven-cdi-plugin-utils/wiki/Processing-Steps). Each step should only implement a small amount of work that is logically independent from other features. Now, implementing the processing logic as loosely coupled units can surely give a boost to maintainability, testability or reusability but doesn't make up a fully functional Mojo yet. And this is the point where workflow orchestration comes to play.
 
 
 What Are Workflows
