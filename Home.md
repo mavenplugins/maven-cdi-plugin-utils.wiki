@@ -31,16 +31,16 @@ There are currently the following switches available:
 
 | Switch | Allowed Values | Feature Description |
 |--------|----------------|---------------------|
-| printWorkflow | ANY (value not considered) | Prints the default workflow of the Mojo ([more info](https://github.com/shillner/maven-cdi-plugin-utils/wiki/The-Workflow-Format#printing-the-default-workflow)). |
-| printSteps | ANY (value not considered) | Prints all Processing steps that are available on classpath. These steps can be used to customize the workflow ([more info](https://github.com/shillner/maven-cdi-plugin-utils/wiki/The-Workflow-Format#printing-the-default-workflow)). |
+| printWorkflow | ANY (value not considered) | Prints the default workflow of the Mojo ([more info](https://github.com/mavenplugins/maven-cdi-plugin-utils/wiki/The-Workflow-Format#printing-the-default-workflow)). |
+| printSteps | ANY (value not considered) | Prints all Processing steps that are available on classpath. These steps can be used to customize the workflow ([more info](https://github.com/mavenplugins/maven-cdi-plugin-utils/wiki/The-Workflow-Format#printing-the-default-workflow)). |
 
 
 Where Next?
 ===========
-* [Getting Started](https://github.com/shillner/maven-cdi-plugin-utils/wiki/Getting-Started)
+* [Getting Started](https://github.com/mavenplugins/maven-cdi-plugin-utils/wiki/Getting-Started)
 * [Apache Maven](http://maven.apache.org/)
 * [Apache Maven - Guide to Developing Java Plugins](https://maven.apache.org/guides/plugin/guide-java-plugin-development.html)
 * [CDI Spec (Weld)](http://weld.cdi-spec.org/)
-* [Unleash Maven Plugin](https://github.com/shillner/unleash-maven-plugin): An alternative Maven release plugin basing on this library.
-* [Unleash SCM Provider Git](https://github.com/shillner/unleash-scm-provider-git) and [Unleash SCM Provider SVN](https://github.com/shillner/unleash-scm-provider-svn): The SCM implementations for the unleash plugin that can be added to the plugin classpath. The required implementation will then be injected dynamically at runtime using CDI.
-* [CDI Plugin Hooks](https://github.com/shillner/maven-cdi-plugin-hooks): A collection of some standard hook implementations that you can add to the classpath of your plugin. You can then use these hooks to customize the workflow.
+* [Unleash Maven Plugin](https://github.com/mavenplugins/unleash-maven-plugin): An alternative Maven release plugin basing on this library.
+* [Unleash SCM Provider Git](https://github.com/mavenplugins/unleash-scm-provider-git) and [Unleash SCM Provider SVN](https://github.com/mavenplugins/unleash-scm-provider-svn): The SCM implementations for the unleash plugin that can be added to the plugin classpath. The required implementation will then be injected dynamically at runtime using CDI.
+* [CDI Plugin Hooks](https://github.com/mavenplugins/maven-cdi-plugin-hooks): A collection of some standard hook implementations that you can add to the classpath of your plugin. You can then use these hooks to customize the workflow.
