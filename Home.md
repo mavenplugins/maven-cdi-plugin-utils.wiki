@@ -7,12 +7,12 @@ Usage
 Simply add the following dependency to your Maven plugin and start implementing your Mojos.
 ```xml
 <dependency>
-  <groupId>com.itemis.maven.plugins</groupId>
+  <groupId>io.github.mavenplugins</groupId>
   <artifactId>cdi-plugin-utils</artifactId>
-  <version>3.1.2</version>
+  <version>4.0.0</version>
 </dependency>
 ```
-Your Mojos must extend the abstract class `com.itemis.maven.plugins.cdi.AbstractCDIMojo` and **must not override the method execute()** since this method is implemented by the base class and which will bootstrap the dependency injection container at this point.
+Your Mojos must extend the abstract class `io.github.mavenplugins.cdi.AbstractCDIMojo` and **must not override the method execute()** since this method is implemented by the base class and which will bootstrap the dependency injection container at this point.
 
 Implicit Mojo Parameters
 ------------------------
@@ -20,7 +20,7 @@ There are some Mojo parameters that are implicitly available for all Mojos when 
 
 | Parameter Name      | User Property Name  | Type    | Default Value | Required | Description |
 | ------------------- |:-------------------:|:--------|:-------------:|:--------:| ----------- |
-| enableLogTimestamps | enableLogTimestamps | boolean | `true`        | false    | Enables timestamped logging output. The logger can be retrieved by injecting either `org.apache.maven.plugin.logging.Log` or `com.itemis.maven.plugins.cdi.logging.MavenLogWrapper`. |
+| enableLogTimestamps | enableLogTimestamps | boolean | `true`        | false    | Enables timestamped logging output. The logger can be retrieved by injecting either `org.apache.maven.plugin.logging.Log` or `io.github.mavenplugins.cdi.logging.MavenLogWrapper`. |
 | workflowDescriptor  | workflowDescriptor  | File    | `-`           | false    | This is the parameter for overriding the default workflow of the Mojo. Set the path of your custom workflow file here. |
 
 
