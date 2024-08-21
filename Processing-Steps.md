@@ -5,7 +5,7 @@ Each processing step should handle a well-defined and clearly separated topic of
 
 Basic Implementation
 --------------------
-Processing Steps basically implement the interface `com.itemis.maven.plugins.cdi.CDIMojoProcessingStep` and declare at least their id through the annotation `@com.itemis.maven.plugins.cdi.annotations.ProcessingStep`. At this point it is possible to inject Maven parameters produced by the Mojo or other stuff as fields. The main work in implemented by the `execute` method which will be triggered automatically when the step is scheduled for execution.
+Processing Steps basically implement the interface `io.github.mavenplugins.cdi.CDIMojoProcessingStep` and declare at least their id through the annotation `@io.github.mavenplugins.cdi.annotations.ProcessingStep`. At this point it is possible to inject Maven parameters produced by the Mojo or other stuff as fields. The main work in implemented by the `execute` method which will be triggered automatically when the step is scheduled for execution.
 
 The following example shows a simple processing step implementation that declares its id (test) as well as a short description. The step does not require Maven to be executed in online mode which is also stated as an annotation parameter. The boolean field `outputToConsole` is produced by the [sample Mojo](https://github.com/mavenplugins/maven-cdi-plugin-utils/wiki/Getting-Started#3-let-maven-inject-parameters-and-components-into-your-mojo-and-provide-them-to-your-processing-steps) and will be injected here. CDI is able to inject not only beans but also primitives such as this boolean when using qualifiers to dispatch between different instances at runtime. In this case `@Named` is used as the qualifier annotation.
 
@@ -28,7 +28,7 @@ Rollback Of Processing Steps
 ----------------------------
 As stated previously it is desirable that processing steps are able to fully rollback their processing results in case of an error. This requirement clearly applies only to steps that change resources that don't belong to the standard output of the build process which can easily be cleaned by Maven itself. This can be a POM modification, a file or folder copied to a shared network drive or even an SCM commit.
 
-As the rollback implementation is fully optional to processing steps and because a step can provide several rollback methods that are triggered only under certain circumstances, the rollback methods are not part of the interface and must be declared through an annotation: `@com.itemis.maven.plugins.cdi.annotations.RollbackOnError`. The names of the rollback methods are not considered and those methods may or may not declare exceptions to be thrown.
+As the rollback implementation is fully optional to processing steps and because a step can provide several rollback methods that are triggered only under certain circumstances, the rollback methods are not part of the interface and must be declared through an annotation: `@io.github.mavenplugins.cdi.annotations.RollbackOnError`. The names of the rollback methods are not considered and those methods may or may not declare exceptions to be thrown.
 
 ```java
 @RollbackOnError
